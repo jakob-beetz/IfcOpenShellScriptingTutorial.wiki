@@ -63,11 +63,10 @@ since the opening is not a subclass of `IfcBuildingElement`(http://www.buildings
 Note:
 If this behavior is undesired, and you just want objects of exactly that type without its subclasess can easily filter the type of by using the `is_a()` function like so
 ```python
-products = model.by_type("IfcBuildingElement")
+products = model.by_type("IfcWall")
 walls = []
 for product in products:
-    if product.is_a("IfcWallStandardCase") | \
-            product.is_a("IfcWall"):
+    if product.is_a("IfcWall"):
         walls.append(product)
 ```
 
