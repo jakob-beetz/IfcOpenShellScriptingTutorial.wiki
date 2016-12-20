@@ -13,6 +13,14 @@ print ("hello world")
 and press the *Run* button (or press *Ctrl+P*) which should print out the words `hello world` to the console window under the editor.
 
 All code in the editor is regular Python code and will be evaluated by the Python interpreter when *"Run"* is pressed.
-This means that you can also include other libraries that might not be included in one of the standard modules of the language.
+As in many programming languages, a python script consists of expressions that are executed by the interpreter and evaluated. A simple expression e.g. can be `1+1`. This will instruct the interpreter to calculate the sum of 1 plus 1. In order to see the result, we have to do something with it. A simple way would be to print the result to the console. This can be achieved by using some of the functionalities offered by the Python language and interpreter. There are hundreds of functions built into the core language of Python itself. One of these handy functions is the `print` function, which takes any number of arguments, evaluates them and prints it to the console (or any other output) like so:
+```python
+print (1+1)
+``` 
+which should result in the console output
+```python
+2
+```
 
 
+This means that you can also include other libraries that might not be included in one of the standard modules of the language via the regular `import ...` statements.
