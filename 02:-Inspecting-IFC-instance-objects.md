@@ -62,6 +62,27 @@ Note that `len()` gives you the number of attributes of that particular entity w
 
 This can be used to print any value of any ENTITY instance we encounter in our IFC file. Let's extend the above script by also printing the values of each attribute that we find using the index mechanism.
 
+```python
+door = model.by_type("IfcDoor")[0]
+for att_idx in range(0,len(project)-1):
+    field_width = 20
+    # In case we are dealing with a different IFC version
+    # there might by attributes that do not exist in a 2x3 file
+    # handle the attempt to print out a value where there is no
+    # attribute gracefully
+    try:
+        att_name = door.attribute_name(att_idx)
+        att_type = door.attribute_type(att_name)
+        att_value = door[att_name]
+        print("{}\t{}\t{}".format(att_name.ljust(field_width),door.attribute_type(att_name).ljust(field_width), door[att_name]))
+    except:
+        pass
+```
+Two things to notice here:
+1. IfcOpenShell is built against the IFC 4 schema. In the case of an IfcDoor for example, three new attributes have been added in IFC 4 to the ENTITY definition of `IfcDoor`: `PredefinedType` `OperationType` and `UserDefinedOperationType`. Compare the specs of [IFC 4](http://www.buildingsmart-tech.org/ifc/IFC4/Add1/html/link/ifcdoor.htm) with the [IFX 2x3 version](http://www.buildingsmart-tech.org/ifc/IFC2x3/TC1/html/ifcsharedbldgelements/lexical/ifcdoor.htm). To prevent the application from crashing, we have to catch the error (exception) that occurs when we are trying to access the value of e.g. `door['PredefinedType']` by using the [`try ... except`](https://docs.python.org/3/tutorial/errors.html#handling-exceptions) mechanism built into Python.
+2. In order to have a nice output, the results are printed to the console using the `.format` function that can be applied to any strings printed out
+ 
+
 
 
 
