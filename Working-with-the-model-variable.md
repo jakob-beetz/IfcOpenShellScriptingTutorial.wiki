@@ -49,4 +49,4 @@ Hello wall project
 Simple wall with door
 None
 ```
-[Link to by_type](#the-by_type-function)
+[Link to by_type](#the-by_type-function)  or [btf](#the-by_type-function)
