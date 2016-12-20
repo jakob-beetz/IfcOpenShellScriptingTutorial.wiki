@@ -4,7 +4,7 @@ On these pages small snippets of code are presented that help you to automate ta
 It uses the IfcOpenShell toolkit by Thomas Krijnen. In particular, an interactive viewer is used that allows for quick feedback between the interactions of the scripts with the model by visualizing the results. Even though a regular Python tutorial is strongly recommended, the 
 
 ## Hello world, hello IFC
-### Printing out results
+### Printing to the console
 As a first check, to test whether the setup works, please start the viewer and load a model.
 Then, type in the words
 ```python
@@ -35,6 +35,14 @@ print ("the result is: ", result)
 result = result + 1
 print ("now the result is: ", result)
 ```
+which should give you
+```
+the result is: 2
+now the result is: 3
+```
+### built-in variables in the IfcOpenShell viewer
+Before even the first line of code is written, the viewer and the application come with two main variables, that have been created and assigned with values when you started the application _and loaded a model_:
+The _`model`_ variable, granting access to the loaded IFC model(s) and the _`viewer`_ variable, that allows some view-related interactions (like selection, coloring etc.) that do not influence the model itself
 
   
 This means that you can also include other libraries that might not be included in one of the standard modules of the language via the regular `import ...` statements.
