@@ -43,9 +43,14 @@ now the result is: 3
 ### built-in variables in the IfcOpenShell viewer
 Before even the first line of code is written, the viewer and the application come with two main variables, that have been created and assigned with values when you started the application _and loaded a model_:
 The __`model`__ variable, granting access to the loaded IFC model(s) and the __`viewer`__ variable, that allows some view-related interactions (like selection, coloring etc.) that do not influence the model itself. __Important__: as with all variables and keywords in Python, words are __case-sensitive__, i.e. `Model` is another variable than `model` or `MODEL`.
-The essential variable __`model`__ let's you access the whole contents of the loaded ifc model.
+The essential variable __`model`__ let's you access the whole contents of the loaded IFC model.
 ```python
-print (model)
+print (model.by_type("IfcProject")
+```
+This should print something like 
+```
+[#1=IfcProject('0YvctVUKr0kugbFTf53O9L',#2,'Hello wall project','Simple wall with door',$,$,$,(#20),#7)]
+```
+wich is the verbatim line from the STEP Physical File Format (SPFF), ISO 10303 part 21 that you have loaded as a model. This will look different depending on what kind of file you loaded.
 
   
-This means that you can also include other libraries that might not be included in one of the standard modules of the language via the regular `import ...` statements.
