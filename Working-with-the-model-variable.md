@@ -33,9 +33,25 @@ gets you
 ```
 #45=IfcWallStandardCase('3vB2YO$MX4xv5uCqZZG05x',#2,'Wall xyz','Description of Wall',$,#46,#51,$)
 ```
-an instance of [`IfcWallStandardCase`](http://www.buildingsmart-tech.org/ifc/IFC2x4/alpha/html/ifcsharedbldgelements/lexical/ifcwallstandardcase.htm), which is a subtype of [`IfcWall`](http://www.buildingsmart-tech.org/ifc/IFC2x4/alpha/html/ifcsharedbldgelements/lexical/ifcwall.htm)
-
-
+which is an instance of [`IfcWallStandardCase`](http://www.buildingsmart-tech.org/ifc/IFC2x4/alpha/html/ifcsharedbldgelements/lexical/ifcwallstandardcase.htm), which is a subtype of [`IfcWall`](http://www.buildingsmart-tech.org/ifc/IFC2x4/alpha/html/ifcsharedbldgelements/lexical/ifcwall.htm). This also means, that you can access e.g. all subtypes of [`IfcProduct`] by
+```python
+products = model.by_type("IfcProduct")
+print (products)
+```
+which returns
+```
+[#45=IfcWallStandardCase('3vB2YO$MX4xv5uCqZZG05x',#2,'Wall xyz','Description of Wall',$,#46,#51,$), #97=IfcOpeningElement('2LcE70iQb51PEZynawyvuT',#2,'Opening Element xyz','Description of Opening',$,#98,#103,$), #124=IfcDoor('0LV8Pid0X3IA3jJLVDPidY',#2,'A common door','Description of a standard door',$,#125,#130,$,1.400,0.7)]
+```
+including the ['IfcOpeningElement'](http://www.buildingsmart-tech.org/ifc/IFC2x3/TC1/html/ifcproductextension/lexical/ifcopeningelement.htm), while
+```python
+products = model.by_type("IfcBuildingElement")
+print (products)
+```
+just returns
+```
+[#45=IfcWallStandardCase('3vB2YO$MX4xv5uCqZZG05x',#2,'Wall xyz','Description of Wall',$,#46,#51,$), #124=IfcDoor('0LV8Pid0X3IA3jJLVDPidY',#2,'A common door','Description of a standard door',$,#125,#130,$,1.400,0.7)]
+```
+since the opening is not a subclass of IfcBuildingElement
 ##The by_id function
 lets you access object by their SPFF `#` id like so:
 ```python
