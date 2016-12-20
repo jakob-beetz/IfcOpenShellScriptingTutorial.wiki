@@ -21,10 +21,32 @@ Which will get us the same SPFF line
 ```
 as above except the square brackets `[]`. This actually is a __string representation__ of an object instance, in this case, an instance of a `IfcProject` ENTITY.
 
-In fact, the `model` variable offers a number of ways to access model contents. 
+In fact, the `model` variable offers a number of ways to access model contents:
+
 ##<a name="the-by_type-function">The by_type() function
 
+##The by_id function
+lets you access object by their SPFF `#` id like so:
+```python
+print (model.by_id(1))
+```
+prints
+```
+#1=IfcProject('0YvctVUKr0kugbFTf53O9L',#2,'Hello wall project','Simple wall with door',$,$,$,(#20),#7)
+```
 
+
+##The by_guid function
+lets you access objects in the model by guid, e.g.
+```python
+# suppose we have the GUID of the project (example above)
+project = model.by_guid('0YvctVUKr0kugbFTf53O9L')
+print (project.Name)
+```
+prints 
+```
+Hello wall project
+```
 has a number attributes. They are the same as the attributes listed on the [documentation of the `IfcProject` ENTITY definition](http://www.buildingsmart-tech.org/ifc/IFC4/final/html/schema/ifckernel/lexical/ifcproject.htm) and can be access using a `.` after the instance variable, e.g.
 ```python
 project = model.by_type("IfcProject")
