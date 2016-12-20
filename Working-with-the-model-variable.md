@@ -1,6 +1,6 @@
 #The `model` object in IfcOpenShell
 
-Immediately after you loaded the model into the viewer, the Python interpreter holds a variable in memory that allows you to access the model contents:
+Immediately after you loaded the model into the viewer (or you loaded a model in your own application using e.g. `model = ifcopenshell.open('mymodel.ifc')`), the Python interpreter holds a variable in memory that allows you to access the model contents:
 Notice, how 
 ```python
 project = model.by_type("IfcProject")
@@ -24,6 +24,17 @@ as above except the square brackets `[]`. This actually is a __string representa
 In fact, the `model` variable offers a number of ways to access model contents:
 
 ##<a name="the-by_type-function">The by_type() function
+lets you access all entities of a particular IFC ENTITY definition as listed in the [specification](http://www.buildingsmart-tech.org/ifc/IFC4/final/html/index.htm). Note that you can use the function to get __subtypes__ of certain entities:
+```python
+walls = model.by_type("IfcWall")
+print (walls)
+```
+gets you
+```
+#45=IfcWallStandardCase('3vB2YO$MX4xv5uCqZZG05x',#2,'Wall xyz','Description of Wall',$,#46,#51,$)
+```
+an instance of [`IfcWallStandardCase`](http://www.buildingsmart-tech.org/ifc/IFC2x4/alpha/html/ifcsharedbldgelements/lexical/ifcwallstandardcase.htm), which is a subtype of [`IfcWall`](http://www.buildingsmart-tech.org/ifc/IFC2x4/alpha/html/ifcsharedbldgelements/lexical/ifcwall.htm)
+
 
 ##The by_id function
 lets you access object by their SPFF `#` id like so:
