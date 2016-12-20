@@ -42,7 +42,10 @@ now the result is: 3
 ```
 ### built-in variables in the IfcOpenShell viewer
 Before even the first line of code is written, the viewer and the application come with two main variables, that have been created and assigned with values when you started the application _and loaded a model_:
-The _`model`_ variable, granting access to the loaded IFC model(s) and the _`viewer`_ variable, that allows some view-related interactions (like selection, coloring etc.) that do not influence the model itself
+The __`model`__ variable, granting access to the loaded IFC model(s) and the __`viewer`__ variable, that allows some view-related interactions (like selection, coloring etc.) that do not influence the model itself. __Important__: as with all variables and keywords in Python, words are __case-sensitive__, i.e. `Model` is another variable than `model` or `MODEL`.
+The essential variable __`model`__ let's you access the whole contents of the loaded ifc model.
+```python
+print (model)
 
   
 This means that you can also include other libraries that might not be included in one of the standard modules of the language via the regular `import ...` statements.
