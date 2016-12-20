@@ -69,6 +69,7 @@ for product in products:
     if product.is_a("IfcWall"):
         walls.append(product)
 ```
+The `for` ... `in` part is referred to as a loop. This structure will be used extensively, so please refer to [Python tutorial](https://docs.python.org/3/tutorial/controlflow.html#for-statements) to get the hang of it.
 
 ##The by_id function
 lets you access object by their SPFF `#` id like so:
