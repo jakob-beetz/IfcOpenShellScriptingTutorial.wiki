@@ -22,7 +22,7 @@ Which will get us the same SPFF line
 as above except the square brackets `[]`. This actually is a __string representation__ of an object instance, in this case, an instance of a `IfcProject` ENTITY.
 
 In fact, the `model` variable offers a number of ways to access model contents. 
-##<a name="by-type-function">The by_type() function
+##<a name="the-by_type-function">The by_type() function
 
 
 has a number attributes. They are the same as the attributes listed on the [documentation of the `IfcProject` ENTITY definition](http://www.buildingsmart-tech.org/ifc/IFC4/final/html/schema/ifckernel/lexical/ifcproject.htm) and can be access using a `.` after the instance variable, e.g.
