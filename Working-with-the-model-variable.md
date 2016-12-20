@@ -6,12 +6,26 @@ Notice, how
 project = model.by_type("IfcProject")
 print ( project)
 ```
-prints out the SPFF line surrounded by `[` `]`. This is the common representation of a python `list` object, see [here](https://docs.python.org/3/tutorial/introduction.html#lists). In order to access some of the attributes of we first need to access the first (and in case of `IfcProject` only) element in that list by using th `[index]` operator:
+prints out the SPFF line 
+```
+[#1=IfcProject('0YvctVUKr0kugbFTf53O9L',#2,'Hello wall project','Simple wall with door',$,$,$,(#20),#7)]
+```
+surrounded by `[` `]`. This is the common representation of a python `list` object, see [here](https://docs.python.org/3/tutorial/introduction.html#lists). In order to access some of the attributes of we first need to access the first (and in case of `IfcProject` only) element in that list by using th `[index]` operator:
 ```python
 project = model.by_type("IfcProject")
 print (project[0])
 ```
-Which will get us the same SPFF line as above except the square brackets `[]`. This actually is a __string representation__ of an object instance. In our case, the `IfcProject` object instance, has a number attributes. They are the same as the attributes listed on the [documentation of the `IfcProject` ENTITY definition](http://www.buildingsmart-tech.org/ifc/IFC4/final/html/schema/ifckernel/lexical/ifcproject.htm) and can be access using a `.` after the instance variable, e.g.
+Which will get us the same SPFF line 
+```
+#1=IfcProject('0YvctVUKr0kugbFTf53O9L',#2,'Hello wall project','Simple wall with door',$,$,$,(#20),#7)
+```
+as above except the square brackets `[]`. This actually is a __string representation__ of an object instance, in this case, an instance of a `IfcProject` ENTITY.
+
+In fact, the `model` variable offers a number of ways to access model contents. 
+##<a name="by-type">The by_type() function](#by-type-function)
+
+
+has a number attributes. They are the same as the attributes listed on the [documentation of the `IfcProject` ENTITY definition](http://www.buildingsmart-tech.org/ifc/IFC4/final/html/schema/ifckernel/lexical/ifcproject.htm) and can be access using a `.` after the instance variable, e.g.
 ```python
 project = model.by_type("IfcProject")
 print (project[0].Name)
@@ -35,4 +49,4 @@ Hello wall project
 Simple wall with door
 None
 ```
-```
+[Link to by_type](#by-type)
