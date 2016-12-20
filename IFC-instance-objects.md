@@ -1,8 +1,9 @@
 # Instance object attribute values
 
-## Access attributes by name
 Once you have [[retrieved the desired object(s) from the model|the-model-object-in-ifcopenshell]] you can start to inspect its contents, values and relations to other objects. 
 ## Accessing `ENTITY` attributes
+
+### Access attributes by name
 Most IFC `ENTITY` have a number attributes. They are the same as the attributes listed on the in the speicfification of the model, e.g. the [documentation of the `IfcProject` ENTITY definition](http://www.buildingsmart-tech.org/ifc/IFC4/final/html/schema/ifckernel/lexical/ifcproject.htm). Each attribute, __including the inherited attributes__ and can be accesses using a `.` after the instance variable, e.g.
 ```python
 project = model.by_type("IfcProject")
@@ -29,8 +30,13 @@ Hello wall project
 Simple wall with door
 None
 ```
+Notice, that `print (project[0].LongName)` resulted in `None`. If we inspect the particular line in the SPFF file by `print (project[0])` we can see that 
+```
+#1=IfcProject('0YvctVUKr0kugbFTf53O9L',#2,'Hello wall project','Simple wall with door',$,$,$,(#20),#7)
+```
+The `$` sign signifying an OPTIONAL attribute that has not filled in. 
 
-```Access attributes by index
+###Access attributes by index
 Sometimes, you cannot lookup all attributes of an entity instance in the schema (or are too lazy to do so). A handy way to 
 IfcOpenShell provides a way to access the attributes by their order (in the schema, reflected in the SPFF part 21 file)
 If you want to list the names of all attributes that a particular object has you can use this:
