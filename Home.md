@@ -26,5 +26,15 @@ Instead of printing out the results of an operation (like `1+1`) it is often nec
 ```python
 result = 1 + 1
 ```
-This stores the result of the operation "`1 + 1`" in a new variable `result`. 
+This stores or 'assigns' the result of the operation "`1 + 1`" on the right hand side of the equals sign in a new variable `result` (the left hand side). Within certain limits, you are free to come up with any variable name of your own (e.g. my_result, resultaat, aResult etc.) Notice however, that you should have in mind that the variable name should be clear, readable and tell others (or yourself, when you pick up your work later on), what the purpose of the variable is. 
+
+We can then operate further with the variable, by e.g. printing out its contents:
+```python
+result = 1 + 1 
+print ("the result is: ", result)
+result = result + 1
+print ("now the result is: ", result)
+```
+
+  
 This means that you can also include other libraries that might not be included in one of the standard modules of the language via the regular `import ...` statements.
