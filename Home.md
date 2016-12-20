@@ -4,7 +4,7 @@ On these pages small snippets of code are presented that help you to automate ta
 It uses the IfcOpenShell toolkit by Thomas Krijnen. In particular, an interactive viewer is used that allows for quick feedback between the interactions of the scripts with the model by visualizing the results. Even though a regular Python tutorial is strongly recommended, the 
 
 ## Hello world, hello IFC
-
+### Printing out results
 As a first check, to test whether the setup works, please start the viewer and load a model.
 Then, type in the words
 ```python
@@ -13,14 +13,18 @@ print ("hello world")
 and press the *Run* button (or press *Ctrl+P*) which should print out the words `hello world` to the console window under the editor.
 
 All code in the editor is regular Python code and will be evaluated by the Python interpreter when *"Run"* is pressed.
-As in many programming languages, a python script consists of expressions that are executed by the interpreter and evaluated. A simple expression e.g. can be `1+1`. This will instruct the interpreter to calculate the sum of 1 plus 1. In order to see the result, we have to do something with it. A simple way would be to print the result to the console. This can be achieved by using some of the functionalities offered by the Python language and interpreter. There are hundreds of functions built into the core language of Python itself. One of these handy functions is the `print` function, which takes any number of arguments, evaluates them and prints it to the console (or any other output) like so:
+As in many programming languages, a python script consists of expressions that are executed by the interpreter and evaluated. A simple expression e.g. can be `1 + 1`. This will instruct the interpreter to calculate the sum of 1 plus 1. In order to see the result, we have to do something with it. A simple way would be to print the result to the console. This can be achieved by using some of the functionalities offered by the Python language and interpreter. There are hundreds of functions built into the core language of Python itself. One of these handy functions is the `print` function, which takes any number of arguments, evaluates them and prints it to the console (or any other output) like so:
 ```python
-print (1+1)
+print (1 + 1)
 ``` 
 which should result in the console output
 ```python
 2
 ```
-
-
+### Variables
+Instead of printing out the results of an operation (like `1+1`) it is often necessary to store the result in a variable. In Python, this is achieved by the assignment operator `=`:
+```python
+result = 1 + 1
+```
+This stores the result of the operation "`1 + 1`" in a new variable `result`. 
 This means that you can also include other libraries that might not be included in one of the standard modules of the language via the regular `import ...` statements.
