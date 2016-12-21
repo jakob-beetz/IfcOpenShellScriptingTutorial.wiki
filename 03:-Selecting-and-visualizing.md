@@ -26,7 +26,7 @@ for product in products:
 ```
 This colors all currently selected objects red
 
-## hiding/unhiding objects
+## `toggle_visibility()` - hiding/unhiding objects
 You can switch the visibility of objects by:
 ```python
 products = model.by_type("IfcWall")
