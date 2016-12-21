@@ -1,6 +1,6 @@
 # Instance object attribute values
 
-Once you have [[retrieved the desired object(s) from the model|the-model-object-in-ifcopenshell]] you can start to inspect its contents, values and relations to other objects. First, let's take a look at some simple values of our project, by accessing its attributes.
+Once you have [[retrieved the desired object(s) from the model|01:-Working-with-the-IFC-model]] you can start to inspect its contents, values and relations to other objects. First, let's take a look at some simple values of our project, by accessing its attributes.
 
 ## Accessing `ENTITY` attributes
 There are a number of ways by which you can inspect and access the values of the attribute of an ENTITY instance:
@@ -124,9 +124,3 @@ print(familiyName)
 ```
 which yields the same result.
 
-
-
-
-
-
-[Link to by_type](#the-by_type-function)  or [btf](#the-by_type-function)
