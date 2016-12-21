@@ -5,6 +5,7 @@ It uses the [IfcOpenShell](http://ifcopenshell.org) toolkit by Thomas Krijnen. I
 A regular Python tutorial is strongly recommended. There are many excellent, free resources on the web:
   - [The brief Python.org tutorial](https://docs.python.org/3/tutorial/)
   - [A byte into Python](https://python.swaroopch.com/)
+
 An interactive tutorial can be found on [The Code Academy](https://www.codecademy.com/learn/python)
 
 For further examples and documentation of processing IFC files with IfcOpenShell, also refer to the [Academy.ifceopenshell.org](http://academy.ifcopenshell.org/)
