@@ -124,3 +124,16 @@ print(familiyName)
 ```
 which yields the same result.
 
+This can e.g. be used to retrieve all properties in all `IfcPropertySet`s that are a asscociated to the currently selected object:
+```python
+if selection:
+    #get the IfcProduct that is stored in the global variable 'selection'
+    obj = selection
+    
+    for relDefinesByProperties in obj.IsDefinedBy:
+         print("[{0}]".format(relDefinesByProperties.RelatingPropertyDefinition.Name))
+         for prop in relDefinesByProperties.RelatingPropertyDefinition.HasProperties:
+             print ("{:<20} :{}".format(prop.Name,prop.NominalValue.wrappedValue))
+         print ("\n")
+```
+
