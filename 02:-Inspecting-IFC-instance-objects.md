@@ -60,7 +60,7 @@ UnitsInContext
 ```
 Note that `len()` gives you the number of attributes of that particular entity without the inverse attributes, just like listed in [the specification](http://www.buildingsmart-tech.org/ifc/IFC4/final/html/schema/ifckernel/lexical/ifcproject.htm). It is the size of the list of all attributes defined for this particular ENTITY instance, so `IfcProject` in our case. Refer to [the Python tutorial on lists](https://docs.python.org/3/tutorial/introduction.html#lists) to see how they can be handled.
 
-This can be used to print any value of any ENTITY instance we encounter in our IFC file. Let's extend the above script by also printing the values of each attribute that we find using the index mechanism.
+This can be used to print any value of any ENTITY instance we encounter in our IFC file. Let's extend the above script by also printing the values of each attribute that we find using the index mechanism. This time, we're inspecting the door we have in our 'hello wall' project
 
 ```python
 door = model.by_type("IfcDoor")[0]
@@ -74,19 +74,31 @@ for att_idx in range(0,len(project)-1):
         att_name = door.attribute_name(att_idx)
         att_type = door.attribute_type(att_name)
         att_value = door[att_name]
-        print("{}\t{}\t{}".format(att_name.ljust(field_width),door.attribute_type(att_name).ljust(field_width), door[att_name]))
+        print("{}\t{}\t{}".format(att_name.ljust(field_width),att_type.ljust(field_width), att_value))
     except:
         pass
 ```
 Two things to notice here:
-1. IfcOpenShell is built against the IFC 4 schema. In the case of an IfcDoor for example, three new attributes have been added in IFC 4 to the ENTITY definition of `IfcDoor`: `PredefinedType` `OperationType` and `UserDefinedOperationType`. Compare the specs of [IFC 4](http://www.buildingsmart-tech.org/ifc/IFC4/Add1/html/link/ifcdoor.htm) with the [IFX 2x3 version](http://www.buildingsmart-tech.org/ifc/IFC2x3/TC1/html/ifcsharedbldgelements/lexical/ifcdoor.htm). To prevent the application from crashing, we have to catch the error (exception) that occurs when we are trying to access the value of e.g. `door['PredefinedType']` by using the [`try ... except`](https://docs.python.org/3/tutorial/errors.html#handling-exceptions) mechanism built into Python.
-2. In order to have a nice output, the results are printed to the console using the `.format` function that can be applied to any strings printed out
- 
+  1. IfcOpenShell is built against the IFC 4 schema. In the case of an IfcDoor for example, three new attributes have been added in IFC 4 to the ENTITY definition of `IfcDoor`: `PredefinedType` `OperationType` and `UserDefinedOperationType`. Compare the specs of [IFC 4](http://www.buildingsmart-tech.org/ifc/IFC4/Add1/html/link/ifcdoor.htm) with the [IFX 2x3 version](http://www.buildingsmart-tech.org/ifc/IFC2x3/TC1/html/ifcsharedbldgelements/lexical/ifcdoor.htm). To prevent the application from crashing, we have to catch the error (exception) that occurs when we are trying to access the value of e.g. `door['PredefinedType']` by using the [`try ... except`](https://docs.python.org/3/tutorial/errors.html#handling-exceptions) mechanism built into Python.
+  2. In order to have a nice output, the results are printed to the console using [the `.format` function](https://docs.python.org/2/library/string.html#format-string-syntax) that can be applied to any strings.
 
+The output should look somthing like this:
+```
+GlobalId            	STRING              	0LV8Pid0X3IA3jJLVDPidY
+OwnerHistory        	ENTITY INSTANCE     	#2=IfcOwnerHistory(#3,#6,$,.ADDED.,$,$,$,1217620436)
+Name                	STRING              	A common door
+Description         	STRING              	Description of a standard door
+ObjectType          	STRING              	None
+ObjectPlacement     	ENTITY INSTANCE     	#125=IfcLocalPlacement(#98,#126)
+Representation      	ENTITY INSTANCE     	#130=IfcProductDefinitionShape($,$,(#150))
+Tag                 	STRING              	None
+OverallHeight       	DOUBLE              	1.4
+OverallWidth        	DOUBLE              	0.7
+```
 
-
+Notice how the string representation of the of e.g. `OwnerHistory` is another line from our file? Well, that's because attributes can have simple, so-called 'literal' types such as `STRING` or `DOUBLE` or they can 'point to'/refer to other entity instances. The IFC model can be viewed as a graph that has connects the different entities among each other. In IFC SPFF files this is done by simply referring to the respective entity using the e.g. `#2` form, that in this example point to an `IfcOwnerHistory` object, which captures meta data. Using IfcOpenShell, we can navigate through the graph very easily. If we e.g. want to find out, who created the door we can just 'navigate' or 'traverse' our graph/model.
 
 ### Traversing `ENTITY` instances
-Up to now, we have mostly taken a look at 
+
 
 [Link to by_type](#the-by_type-function)  or [btf](#the-by_type-function)
