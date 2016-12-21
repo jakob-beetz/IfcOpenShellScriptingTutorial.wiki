@@ -100,5 +100,33 @@ Notice how the string representation of the of e.g. `OwnerHistory` is another li
 
 ### Traversing `ENTITY` instances
 
+Using the convenient IfcOpenShell possibility of the `.` way of accessing attributes, we can e.g. easily retrieve the creator of a particular element by navigating through the IFC file graph using
+
+```python
+door = model.by_type("IfcDoor")[0]
+creator = door.OwnerHistory.OwningUser.ThePerson.FamilyName
+print (creator)
+```
+
+this prints out
+``` 
+Beetz
+```
+and is equivalent to
+```python
+door = model.by_type("IfcDoor")[0]
+creator = door.OwnerHistory.OwningUser.ThePerson.FamilyName
+history = door.OwnerHistory
+owningUser = history.OwningUser
+thePerson = owningUser.ThePerson
+familiyName = thePerson.FamilyName
+print(familiyName)
+```
+which yields the same result.
+
+
+
+
+
 
 [Link to by_type](#the-by_type-function)  or [btf](#the-by_type-function)
